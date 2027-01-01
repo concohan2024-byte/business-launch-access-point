@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Signed-in pages live under `src/routes/_authenticated/` (client-rendered, `ssr: false`, because the session lives in the browser) and read and write data with the browser client under RLS; team-only pages sit under `_authenticated/_team/`. Why: one gate per access level, and the database enforces every rule.
+- Roles live in `public.user_roles` and are checked in policies with `has_role`; team access on sign-up comes from `public.team_emails`. Why: roles must never be editable by the person they describe.
